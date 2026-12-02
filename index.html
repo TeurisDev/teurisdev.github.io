@@ -36,7 +36,7 @@
   .wrap { width: min(100% - 2.5rem, 60rem); margin-inline: auto; }
 
   /* Cabecera */
-  header { padding: 4.5rem 0 1.5rem; }
+  header { padding: 4.5rem 0 3.5rem; }
   h1 {
     font-size: clamp(2.6rem, 8vw, 5.4rem);
     font-stretch: 125%;
@@ -55,21 +55,6 @@
   .btn-primary { background: var(--ink); color: var(--paper); }
   .btn-primary:hover { background: var(--alert); border-color: var(--alert); color: #fff; }
   .btn:not(.btn-primary):hover { border-color: var(--alert); }
-
-  /* La señal: lo único llamativo de la página */
-  .signal { margin: 3rem 0 0; }
-  .signal svg { width: 100%; height: 120px; display: block; }
-  .signal path { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linejoin: round; }
-  .signal .spike { stroke: var(--alert); stroke-width: 2.5; }
-  .signal circle { fill: var(--alert); }
-  .signal figcaption { font-size: .9rem; color: var(--muted); margin-top: .5rem; max-width: var(--measure); }
-  @media (prefers-reduced-motion: no-preference) {
-    .signal path { stroke-dasharray: 2400; stroke-dashoffset: 2400; animation: draw 2.2s ease-out forwards; }
-    .signal .spike { animation-delay: 1.6s; animation-duration: .6s; }
-    .signal circle { opacity: 0; animation: blink .3s 2.2s forwards; }
-    @keyframes draw { to { stroke-dashoffset: 0; } }
-    @keyframes blink { to { opacity: 1; } }
-  }
 
   /* Secciones */
   main section { padding: 3.5rem 0; border-top: 1px solid var(--line); }
@@ -115,7 +100,6 @@
   footer { padding: 2rem 0 3rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
 
   @media (min-width: 46rem) {
-    .project { grid-template-columns: 1.1fr 1fr; align-items: start; }
     .creds div { grid-template-columns: 22rem 1fr; }
     .stats { grid-template-columns: repeat(3, 1fr); }
   }
@@ -133,15 +117,6 @@
     <a class="btn" href="https://github.com/TeurisDev">GitHub</a>
   </div>
 
-  <figure class="signal" aria-hidden="true">
-    <svg viewBox="0 0 1000 120" preserveAspectRatio="none">
-      <path d="M0 60 L60 58 L90 64 L120 52 L150 66 L180 55 L210 62 L250 50 L280 68 L320 57 L350 61 L390 54 L420 65 L460 58 L500 62 L540 56 L570 63 L610 59"/>
-      <path class="spike" d="M610 59 L630 60 L645 12 L660 108 L675 30 L690 60"/>
-      <path d="M690 60 L730 57 L760 63 L800 56 L830 61 L870 58 L900 63 L940 57 L970 61 L1000 59"/>
-      <circle cx="645" cy="12" r="5"/>
-    </svg>
-    <figcaption>Una señal estable, un pico que no encaja. Antes era audio; ahora son logs.</figcaption>
-  </figure>
 </header>
 
 <main class="wrap">
@@ -163,9 +138,9 @@
         <a href="https://github.com/TeurisDev/privacy-filter">Ver el código en GitHub</a>
       </div>
       <figure>
-        <img src="img/privacy-filter.png" width="1149" height="593" loading="lazy"
-             alt="Privacy Filter: a la izquierda un correo con nombre, DNI, tarjeta e IBAN; a la derecha el mismo texto con cada dato sustituido por un token como PERSONA_1 o IBAN_1.">
-        <figcaption>Los datos de la captura son ficticios.</figcaption>
+        <a href="img/privacy-filter.png"><img src="img/privacy-filter.png" width="1149" height="593" loading="lazy"
+             alt="Privacy Filter: a la izquierda un correo con nombre, DNI, tarjeta e IBAN; a la derecha el mismo texto con cada dato sustituido por un token como PERSONA_1 o IBAN_1."></a>
+        <figcaption>Los datos de la captura son ficticios. Pulsa la imagen para verla a tamaño completo.</figcaption>
       </figure>
     </div>
   </section>
