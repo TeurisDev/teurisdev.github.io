@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sergio de Juan Galán | Ciberseguridad</title>
+<meta name="description" content="Portfolio de Sergio de Juan Galán: AppSec, Blue Team y desarrollo seguro. Máster en Ciberseguridad, TryHackMe SEC1.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #eef1f4;
+    --surface: #ffffff;
+    --ink: #172033;
+    --muted: #55607a;
+    --line: #cfd6df;
+    --signal: #c77700;
+    --alert: #c2410c;
+    --measure: 64ch;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 400 1.0625rem/1.6 "Archivo", system-ui, sans-serif;
+    font-stretch: 100%;
+  }
+  a { color: var(--ink); text-decoration-color: var(--signal); text-underline-offset: .2em; text-decoration-thickness: 2px; }
+  a:hover { color: var(--alert); }
+  :focus-visible { outline: 3px solid var(--signal); outline-offset: 3px; border-radius: 2px; }
+  img { max-width: 100%; display: block; }
+
+  .wrap { width: min(100% - 2.5rem, 60rem); margin-inline: auto; }
+
+  /* Cabecera */
+  header { padding: 4.5rem 0 1.5rem; }
+  h1 {
+    font-size: clamp(2.6rem, 8vw, 5.4rem);
+    font-stretch: 125%;
+    font-weight: 800;
+    line-height: .95;
+    letter-spacing: -.02em;
+    margin: 0 0 1.25rem;
+  }
+  .role { font-size: 1.25rem; font-weight: 600; margin: 0 0 1rem; }
+  .intro { max-width: var(--measure); margin: 0 0 1.75rem; color: var(--muted); font-size: 1.125rem; }
+  .actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+  .btn {
+    display: inline-block; padding: .7rem 1.2rem; font-weight: 600;
+    border: 2px solid var(--ink); border-radius: 4px; text-decoration: none;
+  }
+  .btn-primary { background: var(--ink); color: var(--paper); }
+  .btn-primary:hover { background: var(--alert); border-color: var(--alert); color: #fff; }
+  .btn:not(.btn-primary):hover { border-color: var(--alert); }
+
+  /* La señal: lo único llamativo de la página */
+  .signal { margin: 3rem 0 0; }
+  .signal svg { width: 100%; height: 120px; display: block; }
+  .signal path { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linejoin: round; }
+  .signal .spike { stroke: var(--alert); stroke-width: 2.5; }
+  .signal circle { fill: var(--alert); }
+  .signal figcaption { font-size: .9rem; color: var(--muted); margin-top: .5rem; max-width: var(--measure); }
+  @media (prefers-reduced-motion: no-preference) {
+    .signal path { stroke-dasharray: 2400; stroke-dashoffset: 2400; animation: draw 2.2s ease-out forwards; }
+    .signal .spike { animation-delay: 1.6s; animation-duration: .6s; }
+    .signal circle { opacity: 0; animation: blink .3s 2.2s forwards; }
+    @keyframes draw { to { stroke-dashoffset: 0; } }
+    @keyframes blink { to { opacity: 1; } }
+  }
+
+  /* Secciones */
+  main section { padding: 3.5rem 0; border-top: 1px solid var(--line); }
+  h2 { font-size: 1.75rem; font-stretch: 115%; font-weight: 750; margin: 0 0 1.5rem; letter-spacing: -.01em; }
+  h3 { font-size: 1.2rem; font-weight: 700; margin: 0 0 .25rem; }
+  p { margin: 0 0 1rem; }
+  .prose { max-width: var(--measure); }
+
+  /* Proyecto */
+  .project { display: grid; gap: 2rem; grid-template-columns: 1fr; }
+  .project figure { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: .5rem; }
+  .project figcaption { font-size: .85rem; color: var(--muted); padding: .5rem .25rem 0; }
+  .findings { padding-left: 1.2rem; margin: 0 0 1.25rem; }
+  .findings li { margin-bottom: .6rem; }
+  .tags { display: flex; flex-wrap: wrap; gap: .4rem; padding: 0; margin: 0 0 1.25rem; list-style: none; }
+  .tags li { font-size: .85rem; padding: .15rem .55rem; border: 1px solid var(--line); border-radius: 3px; background: var(--surface); }
+
+  /* Experiencia: es una secuencia, así que va como línea de tiempo */
+  .timeline { list-style: none; margin: 0; padding: 0; border-left: 2px solid var(--line); }
+  .timeline li { position: relative; padding: 0 0 2rem 1.5rem; max-width: calc(var(--measure) + 1.5rem); }
+  .timeline li::before {
+    content: ""; position: absolute; left: -7px; top: .45rem;
+    width: 12px; height: 12px; border-radius: 50%; background: var(--paper); border: 2px solid var(--ink);
+  }
+  .timeline li.now::before { background: var(--signal); border-color: var(--signal); }
+  .when { font-size: .9rem; color: var(--muted); margin: 0 0 .5rem; }
+  .timeline ul { padding-left: 1.1rem; margin: 0; }
+  .timeline ul li { padding: 0; margin-bottom: .35rem; border: 0; }
+  .timeline ul li::before { content: none; }
+
+  /* Formación */
+  .creds { display: grid; gap: 0; grid-template-columns: 1fr; margin: 0; }
+  .creds div { padding: 1rem 0; border-bottom: 1px solid var(--line); display: grid; gap: .15rem 1.5rem; grid-template-columns: 1fr; }
+  .creds dt { font-weight: 700; }
+  .creds dd { margin: 0; color: var(--muted); }
+
+  /* TryHackMe */
+  .stats { display: grid; gap: 1.5rem; grid-template-columns: 1fr; margin: 0 0 1.5rem; }
+  .stats div { border-left: 4px solid var(--signal); padding-left: 1rem; }
+  .stats strong { display: block; font-size: 2rem; font-stretch: 125%; font-weight: 800; line-height: 1.1; }
+  .stats span { color: var(--muted); }
+
+  footer { padding: 2rem 0 3rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
+
+  @media (min-width: 46rem) {
+    .project { grid-template-columns: 1.1fr 1fr; align-items: start; }
+    .creds div { grid-template-columns: 22rem 1fr; }
+    .stats { grid-template-columns: repeat(3, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<header class="wrap">
+  <h1>Sergio de Juan Galán</h1>
+  <p class="role">Ciberseguridad: AppSec y Blue Team. Sevilla.</p>
+  <p class="intro">Llevo cinco años sacando informativos en directo en RTVE, vigilando una señal que no puede caerse. Ahora aplico ese oficio a la seguridad: reviso código en busca de vulnerabilidades, protejo datos sensibles y analizo alertas para separar las amenazas reales del ruido.</p>
+  <div class="actions">
+    <a class="btn btn-primary" href="mailto:sergidejuangalan@gmail.com">Escríbeme</a>
+    <a class="btn" href="https://www.linkedin.com/in/sergio-de-juan-galan/">LinkedIn</a>
+    <a class="btn" href="https://github.com/TeurisDev">GitHub</a>
+  </div>
+
+  <figure class="signal" aria-hidden="true">
+    <svg viewBox="0 0 1000 120" preserveAspectRatio="none">
+      <path d="M0 60 L60 58 L90 64 L120 52 L150 66 L180 55 L210 62 L250 50 L280 68 L320 57 L350 61 L390 54 L420 65 L460 58 L500 62 L540 56 L570 63 L610 59"/>
+      <path class="spike" d="M610 59 L630 60 L645 12 L660 108 L675 30 L690 60"/>
+      <path d="M690 60 L730 57 L760 63 L800 56 L830 61 L870 58 L900 63 L940 57 L970 61 L1000 59"/>
+      <circle cx="645" cy="12" r="5"/>
+    </svg>
+    <figcaption>Una señal estable, un pico que no encaja. Antes era audio; ahora son logs.</figcaption>
+  </figure>
+</header>
+
+<main class="wrap">
+
+  <section id="proyectos" aria-labelledby="h-proyectos">
+    <h2 id="h-proyectos">Proyecto destacado</h2>
+    <div class="project">
+      <div>
+        <h3>Privacy Filter</h3>
+        <p class="prose">Un filtro que se ejecuta en local y quita los datos personales de un texto antes de que llegue a una IA externa. Combina el modelo abierto <em>openai/privacy-filter</em> con reglas para DNI/NIE, IBAN, tarjetas y otros identificadores españoles, validados con su dígito de control. Lo desarrollé en el Máster en Ciberseguridad.</p>
+        <ul class="findings">
+          <li>En 78 comprobaciones en español, el modelo solo dejaba escapar 9 datos. Con las reglas añadidas, ninguno.</li>
+          <li>Un texto de 15 páginas disparaba la memoria por encima de 8 GB y tumbaba el proceso (OWASP LLM10). Analizando por trozos solapados el pico bajó a 3,26 GB.</li>
+          <li>Login con Google mediante oauth2-proxy, lista de accesos y sin persistencia: el servidor no guarda ningún texto.</li>
+        </ul>
+        <ul class="tags" aria-label="Tecnologías">
+          <li>Python</li><li>FastAPI</li><li>Transformers</li><li>Docker</li><li>Nginx</li><li>OAuth2</li><li>OWASP LLM Top 10</li>
+        </ul>
+        <a href="https://github.com/TeurisDev/privacy-filter">Ver el código en GitHub</a>
+      </div>
+      <figure>
+        <img src="img/privacy-filter.png" width="1149" height="593" loading="lazy"
+             alt="Privacy Filter: a la izquierda un correo con nombre, DNI, tarjeta e IBAN; a la derecha el mismo texto con cada dato sustituido por un token como PERSONA_1 o IBAN_1.">
+        <figcaption>Los datos de la captura son ficticios.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="experiencia" aria-labelledby="h-experiencia">
+    <h2 id="h-experiencia">Experiencia</h2>
+    <ol class="timeline">
+      <li class="now">
+        <h3>Software Development Team Lead, TEMOTIVA</h3>
+        <p class="when">Agosto 2026 – actualidad. Healthtech, en remoto.</p>
+        <ul>
+          <li>Coordino a un equipo de 7–8 desarrolladores: sprints, dailies y reparto de tareas.</li>
+          <li>Superviso los despliegues a producción y coordino los hotfixes de incidencias críticas.</li>
+          <li>Desarrollo full stack con revisiones de código preventivas para proteger datos médicos sensibles.</li>
+        </ul>
+      </li>
+      <li class="now">
+        <h3>Técnico de sonido, Radiotelevisión Española</h3>
+        <p class="when">Mayo 2026 – actualidad. Sevilla.</p>
+      </li>
+      <li>
+        <h3>Desarrollo Multiplataforma y AppSec (prácticas), TEMOTIVA</h3>
+        <p class="when">Abril – agosto 2026.</p>
+        <ul>
+          <li>Hardening de aplicaciones y corrección de vulnerabilidades.</li>
+          <li>Análisis estático (SAST) del código y dinámico (DAST) de la aplicación en ejecución.</li>
+          <li>Vigilancia de dependencias y librerías externas.</li>
+        </ul>
+      </li>
+      <li>
+        <h3>Técnico de sonido, Radiotelevisión Española</h3>
+        <p class="when">Diciembre 2020 – septiembre 2025. Ceuta.</p>
+        <p class="prose">Control técnico de RNE y TVE en los servicios informativos: emisiones en directo a diario, trabajo bajo presión y en equipo.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section id="formacion" aria-labelledby="h-formacion">
+    <h2 id="h-formacion">Formación y certificaciones</h2>
+    <dl class="creds">
+      <div><dt>Máster en Ciberseguridad (19.ª edición)</dt><dd>Campus Internacional de Ciberseguridad (ENIIT) y UCAM, con Telefónica Tech. Octubre 2026 – agosto 2027, en curso.</dd></div>
+      <div><dt>Técnico Superior en Desarrollo de Aplicaciones Multiplataforma</dt><dd>DAM.</dd></div>
+      <div><dt>SEC1: Cyber Security 101</dt><dd>TryHackMe. Examen práctico de fundamentos de ciberseguridad.</dd></div>
+      <div><dt>Foundations of Cybersecurity</dt><dd>Google.</dd></div>
+      <div><dt>Intro to Splunk y Using Fields</dt><dd>Splunk.</dd></div>
+      <div><dt>AI Security Learning Path</dt><dd>TryHackMe. Más de 20 horas sobre vulnerabilidades en entornos de IA.</dd></div>
+    </dl>
+  </section>
+
+  <section id="tryhackme" aria-labelledby="h-thm">
+    <h2 id="h-thm">Práctica diaria en TryHackMe</h2>
+    <div class="stats">
+      <div><strong>Top 1%</strong><span>del ranking global</span></div>
+      <div><strong>Liga Diamante</strong><span>segundo puesto de la liga</span></div>
+      <div><strong>100%</strong><span>de acierto en el SOC Simulator, amenazas reales y falsos positivos</span></div>
+    </div>
+  </section>
+
+  <section id="contacto" aria-labelledby="h-contacto">
+    <h2 id="h-contacto">Contacto</h2>
+    <p class="prose">Busco mi primer puesto en ciberseguridad, en AppSec o en un SOC. Si tienes una vacante o quieres hablar, escríbeme a <a href="mailto:sergidejuangalan@gmail.com">sergidejuangalan@gmail.com</a> o por <a href="https://www.linkedin.com/in/sergio-de-juan-galan/">LinkedIn</a>.</p>
+  </section>
+
+</main>
+
+<footer class="wrap">Sergio de Juan Galán, 2026.</footer>
+
+</body>
+</html>
