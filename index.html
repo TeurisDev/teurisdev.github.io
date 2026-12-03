@@ -15,7 +15,7 @@
     --ink: #172033;
     --muted: #55607a;
     --line: #cfd6df;
-    --signal: #c77700;
+    --signal: #a86400;
     --alert: #c2410c;
     --measure: 64ch;
   }
@@ -36,7 +36,7 @@
   .wrap { width: min(100% - 2.5rem, 60rem); margin-inline: auto; }
 
   /* Cabecera */
-  header { padding: 4.5rem 0 3.5rem; }
+  header { padding: 4.5rem 0 2.5rem; }
   h1 {
     font-size: clamp(2.6rem, 8vw, 5.4rem);
     font-stretch: 125%;
@@ -59,9 +59,10 @@
   /* Secciones */
   main section { padding: 3.5rem 0; border-top: 1px solid var(--line); }
   h2 { font-size: 1.75rem; font-stretch: 115%; font-weight: 750; margin: 0 0 1.5rem; letter-spacing: -.01em; }
-  h3 { font-size: 1.2rem; font-weight: 700; margin: 0 0 .25rem; }
+  h3 { font-size: 1.4rem; font-stretch: 115%; font-weight: 750; margin: 0 0 .25rem; }
   p { margin: 0 0 1rem; }
   .prose { max-width: var(--measure); }
+  .intro, .prose, .findings li, .timeline ul li { text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
 
   /* Proyecto */
   .project { display: grid; gap: 2rem; grid-template-columns: 1fr; }
@@ -75,6 +76,7 @@
   /* Experiencia: es una secuencia, así que va como línea de tiempo */
   .timeline { list-style: none; margin: 0; padding: 0; border-left: 2px solid var(--line); }
   .timeline li { position: relative; padding: 0 0 2rem 1.5rem; max-width: calc(var(--measure) + 1.5rem); }
+  .timeline > li:last-child { padding-bottom: 0; }
   .timeline li::before {
     content: ""; position: absolute; left: -7px; top: .45rem;
     width: 12px; height: 12px; border-radius: 50%; background: var(--paper); border: 2px solid var(--ink);
@@ -84,7 +86,7 @@
   .company { margin-bottom: 2.75rem; }
   .company > h3 { font-size: 1.4rem; font-stretch: 115%; font-weight: 750; margin: 0; }
   .org { color: var(--muted); margin: 0 0 1.25rem; }
-  h4 { font-size: 1.1rem; font-weight: 700; margin: 0 0 .2rem; }
+  h4 { font-size: 1.0625rem; font-weight: 700; margin: 0 0 .2rem; }
   .timeline ul { padding-left: 1.1rem; margin: 0; }
   .timeline ul li { padding: 0; margin-bottom: .35rem; border: 0; }
   .timeline ul li::before { content: none; }
@@ -109,8 +111,8 @@
 
 <header class="wrap">
   <h1>Sergio de Juan Galán</h1>
-  <p class="role">Ciberseguridad: AppSec, Blue Team y seguridad en IA. Sevilla.</p>
-  <p class="intro">Llevo cinco años sacando informativos en directo en RTVE, vigilando una señal que no puede caerse. Ahora aplico ese oficio a la seguridad: reviso código en busca de vulnerabilidades, protejo datos sensibles y analizo alertas para separar las amenazas reales del ruido. Me interesa especialmente la seguridad en IA: qué datos se escapan hacia los modelos y cómo se rompen.</p>
+  <p class="role">Analista de Ciberseguridad. AppSec, Blue Team y seguridad en IA. Sevilla.</p>
+  <p class="intro">Soy analista de ciberseguridad en TEMOTIVA, una healthtech: preparo la detección de amenazas con Wazuh, reviso la seguridad de la API y automatizo controles en GitHub. También llevo cinco años como técnico de sonido en los informativos en directo de RTVE, vigilando una señal que no puede caerse, y esa costumbre de atención constante y respuesta rápida es la que aplico a la seguridad. Me interesa especialmente la seguridad en IA: qué datos se escapan hacia los modelos y cómo se rompen.</p>
   <div class="actions">
     <a class="btn btn-primary" href="mailto:sergidejuangalan@gmail.com">Escríbeme</a>
     <a class="btn" href="https://www.linkedin.com/in/sergio-de-juan-galan/">LinkedIn</a>
@@ -212,7 +214,7 @@
   <section id="tryhackme" aria-labelledby="h-thm">
     <h2 id="h-thm">Perfil de TryHackMe</h2>
     <div class="thm-badge">
-      <script src="https://tryhackme.com/badge/t/a3f18af82b2beeefb11cc608bc9c9631357d488ab1be2ccf51d03817aed6061f39ec60f99f58ecbc49d22a56705518b8?theme=dark"></script>
+      <script src="https://tryhackme.com/badge/t/a3f18af82b2beeefb11cc608bc9c9631357d488ab1be2ccf51d03817aed6061f39ec60f99f58ecbc49d22a56705518b8?theme=light"></script>
     </div>
     <p><a href="https://tryhackme.com/p/Teuris">Ver mi perfil en TryHackMe</a></p>
   </section>
