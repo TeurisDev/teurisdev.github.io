@@ -95,11 +95,6 @@
   .creds dt { font-weight: 700; }
   .creds dd { margin: 0; color: var(--muted); }
 
-  /* TryHackMe */
-  .stats { display: grid; gap: 1.5rem; grid-template-columns: 1fr; margin: 0 0 1.5rem; }
-  .stats div { border-left: 4px solid var(--signal); padding-left: 1rem; }
-  .stats strong { display: block; font-size: 2rem; font-stretch: 125%; font-weight: 800; line-height: 1.1; }
-  .stats span { color: var(--muted); }
 
   .thm-badge { margin: 0 0 1.25rem; max-width: 100%; overflow-x: auto; }
 
@@ -107,7 +102,6 @@
 
   @media (min-width: 46rem) {
     .creds div { grid-template-columns: 22rem 1fr; }
-    .stats { grid-template-columns: repeat(3, 1fr); }
   }
 </style>
 </head>
@@ -216,10 +210,7 @@
   </section>
 
   <section id="tryhackme" aria-labelledby="h-thm">
-    <h2 id="h-thm">Práctica diaria en TryHackMe</h2>
-    <div class="stats">
-      <div><strong>Top 1%</strong><span>del ranking global</span></div>
-    </div>
+    <h2 id="h-thm">Perfil de TryHackMe</h2>
     <div class="thm-badge">
       <script src="https://tryhackme.com/badge/t/a3f18af82b2beeefb11cc608bc9c9631357d488ab1be2ccf51d03817aed6061f39ec60f99f58ecbc49d22a56705518b8?theme=dark"></script>
     </div>
