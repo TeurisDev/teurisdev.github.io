@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sergio de Juan Galán | Ciberseguridad</title>
 <meta name="description" content="Portfolio de Sergio de Juan Galán: AppSec, Blue Team y seguridad en IA. Máster en Ciberseguridad, TryHackMe SEC1.">
+<script>
+  (function () {
+    var t = localStorage.getItem('tema');
+    if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'oscuro' : 'claro';
+    document.documentElement.dataset.tema = t;
+  })();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
@@ -19,6 +26,16 @@
     --alert: #c2410c;
     --measure: 64ch;
   }
+  :root[data-tema="oscuro"] {
+    --paper: #0f1726;
+    --surface: #172238;
+    --ink: #e6ebf2;
+    --muted: #a3aec3;
+    --line: #2b3852;
+    --signal: #e0a040;
+    --alert: #f2804f;
+    color-scheme: dark;
+  }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
   body {
@@ -32,6 +49,25 @@
   a:hover { color: var(--alert); }
   :focus-visible { outline: 3px solid var(--signal); outline-offset: 3px; border-radius: 2px; }
   img { max-width: 100%; height: auto; display: block; }
+
+  .tema {
+    position: absolute; top: 1rem; right: 1rem; z-index: 10;
+    display: flex; align-items: center; gap: .5rem;
+    padding: .45rem .8rem; font: 600 .9rem "Archivo", system-ui, sans-serif;
+    color: var(--ink); background: var(--surface);
+    border: 2px solid var(--line); border-radius: 999px; cursor: pointer;
+  }
+  .tema:hover { border-color: var(--signal); }
+  .tema .pista { width: 2rem; height: 1.1rem; border-radius: 999px; background: var(--line); position: relative; }
+  .tema .pista::after {
+    content: ""; position: absolute; top: .15rem; left: .15rem;
+    width: .8rem; height: .8rem; border-radius: 50%; background: var(--ink);
+  }
+  [data-tema="oscuro"] .tema .pista { background: var(--signal); }
+  [data-tema="oscuro"] .tema .pista::after { left: 1.05rem; background: var(--paper); }
+  @media (prefers-reduced-motion: no-preference) {
+    .tema .pista::after { transition: left .2s; }
+  }
 
   .wrap { width: min(100% - 2.5rem, 60rem); margin-inline: auto; }
 
@@ -108,6 +144,10 @@
 </style>
 </head>
 <body>
+
+<button class="tema" type="button" aria-pressed="false" aria-label="Modo oscuro">
+  <span class="pista" aria-hidden="true"></span><span class="texto">Modo oscuro</span>
+</button>
 
 <header class="wrap">
   <h1>Sergio de Juan Galán</h1>
@@ -228,5 +268,27 @@
 
 <footer class="wrap">Sergio de Juan Galán, 2026.</footer>
 
+<script>
+  (function () {
+    var root = document.documentElement;
+    var boton = document.querySelector('.tema');
+    function aplicar(t) {
+      root.dataset.tema = t;
+      var oscuro = t === 'oscuro';
+      boton.setAttribute('aria-pressed', oscuro);
+      // La insignia de TryHackMe es un iframe con el tema en la URL
+      document.querySelectorAll('.thm-badge iframe').forEach(function (f) {
+        var nuevo = f.src.split('?')[0] + '?theme=' + (oscuro ? 'dark' : 'light');
+        if (f.src !== nuevo) f.src = nuevo;
+      });
+    }
+    boton.addEventListener('click', function () {
+      var t = root.dataset.tema === 'oscuro' ? 'claro' : 'oscuro';
+      localStorage.setItem('tema', t);
+      aplicar(t);
+    });
+    aplicar(root.dataset.tema);
+  })();
+</script>
 </body>
 </html>
