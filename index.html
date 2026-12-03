@@ -81,6 +81,10 @@
   }
   .timeline li.now::before { background: var(--signal); border-color: var(--signal); }
   .when { font-size: .9rem; color: var(--muted); margin: 0 0 .5rem; }
+  .company { margin-bottom: 2.75rem; }
+  .company > h3 { font-size: 1.4rem; font-stretch: 115%; font-weight: 750; margin: 0; }
+  .org { color: var(--muted); margin: 0 0 1.25rem; }
+  h4 { font-size: 1.1rem; font-weight: 700; margin: 0 0 .2rem; }
   .timeline ul { padding-left: 1.1rem; margin: 0; }
   .timeline ul li { padding: 0; margin-bottom: .35rem; border: 0; }
   .timeline ul li::before { content: none; }
@@ -147,44 +151,54 @@
 
   <section id="experiencia" aria-labelledby="h-experiencia">
     <h2 id="h-experiencia">Experiencia</h2>
-    <ol class="timeline">
-      <li class="now">
-        <h3>Analista de Ciberseguridad, TEMOTIVA</h3>
-        <p class="when">Noviembre 2026 – actualidad. Healthtech, en remoto.</p>
-        <ul>
-          <li>Diseño del plan de implantación de Wazuh (SIEM/XDR) para la monitorización y detección de amenazas.</li>
-          <li>Revisión de la seguridad de los endpoints de la API.</li>
-          <li>Automatización de controles de seguridad en los flujos de GitHub (DevSecOps).</li>
-        </ul>
-      </li>
-      <li>
-        <h3>Software Development Team Lead, TEMOTIVA</h3>
-        <p class="when">Agosto – noviembre 2026.</p>
-        <ul>
-          <li>Coordino a un equipo de 7–8 desarrolladores: sprints, dailies y reparto de tareas.</li>
-          <li>Superviso los despliegues a producción y coordino los hotfixes de incidencias críticas.</li>
-          <li>Desarrollo full stack con revisiones de código preventivas para proteger datos médicos sensibles.</li>
-        </ul>
-      </li>
-      <li class="now">
-        <h3>Técnico de sonido, Radiotelevisión Española</h3>
-        <p class="when">Mayo 2026 – actualidad. Sevilla.</p>
-      </li>
-      <li>
-        <h3>Desarrollo Multiplataforma y AppSec (prácticas), TEMOTIVA</h3>
-        <p class="when">Abril – agosto 2026.</p>
-        <ul>
-          <li>Hardening de aplicaciones y corrección de vulnerabilidades.</li>
-          <li>Análisis estático (SAST) del código y dinámico (DAST) de la aplicación en ejecución.</li>
-          <li>Vigilancia de dependencias y librerías externas.</li>
-        </ul>
-      </li>
-      <li>
-        <h3>Técnico de sonido, Radiotelevisión Española</h3>
-        <p class="when">Diciembre 2020 – septiembre 2025. Ceuta.</p>
-        <p class="prose">Control técnico de RNE y TVE en los servicios informativos: emisiones en directo a diario, trabajo bajo presión y en equipo.</p>
-      </li>
-    </ol>
+    <div class="company">
+      <h3>TEMOTIVA</h3>
+      <p class="org">Healthtech, en remoto.</p>
+      <ol class="timeline">
+        <li class="now">
+          <h4>Analista de Ciberseguridad</h4>
+          <p class="when">Noviembre 2026 – actualidad</p>
+          <ul>
+            <li>Diseño del plan de implantación de Wazuh (SIEM/XDR) para la monitorización y detección de amenazas.</li>
+            <li>Revisión de la seguridad de los endpoints de la API.</li>
+            <li>Automatización de controles de seguridad en los flujos de GitHub (DevSecOps).</li>
+          </ul>
+        </li>
+        <li>
+          <h4>Software Development Team Lead</h4>
+          <p class="when">Agosto – noviembre 2026</p>
+          <ul>
+            <li>Coordiné a un equipo de 7–8 desarrolladores: sprints, dailies y reparto de tareas.</li>
+            <li>Supervisé los despliegues a producción y coordiné los hotfixes de incidencias críticas.</li>
+            <li>Desarrollo full stack con revisiones de código preventivas para proteger datos médicos sensibles.</li>
+          </ul>
+        </li>
+        <li>
+          <h4>Desarrollo Multiplataforma y AppSec (prácticas)</h4>
+          <p class="when">Abril – agosto 2026</p>
+          <ul>
+            <li>Hardening de aplicaciones y corrección de vulnerabilidades.</li>
+            <li>Análisis estático (SAST) del código y dinámico (DAST) de la aplicación en ejecución.</li>
+            <li>Vigilancia de dependencias y librerías externas.</li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+    <div class="company">
+      <h3>Radiotelevisión Española</h3>
+      <p class="org">Servicios informativos de RNE y TVE.</p>
+      <ol class="timeline">
+        <li class="now">
+          <h4>Técnico de sonido</h4>
+          <p class="when">Mayo 2026 – actualidad. Sevilla.</p>
+        </li>
+        <li>
+          <h4>Técnico de sonido</h4>
+          <p class="when">Diciembre 2020 – septiembre 2025. Ceuta.</p>
+          <p class="prose">Control técnico de las emisiones en directo a diario, trabajo bajo presión y en equipo.</p>
+        </li>
+      </ol>
+    </div>
   </section>
 
   <section id="formacion" aria-labelledby="h-formacion">
