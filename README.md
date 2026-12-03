@@ -18,6 +18,7 @@ Código de mi portfolio, publicado en **[teurisdev.github.io](https://teurisdev.
 
 ## Proyectos que aparecen
 
+- [Honeypot SSH](https://github.com/TeurisDev/honeypot): honeypot con simulador de ataques y panel de análisis MITRE ATT&CK.
 - [Privacy Filter](https://github.com/TeurisDev/privacy-filter): quita los datos personales de un texto antes de enviarlo a una IA.
 
 ## Verla en local

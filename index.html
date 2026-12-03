@@ -171,6 +171,26 @@
     <!-- Un <article class="project"> por proyecto, el más reciente primero -->
     <article class="project">
       <div>
+        <h3>Honeypot SSH con análisis MITRE ATT&amp;CK</h3>
+        <p class="prose">Un honeypot SSH (Cowrie) en Docker, un simulador de bots que lo ataca y un panel que clasifica en directo lo que hace cada atacante según MITRE ATT&amp;CK. De cada tanda de ataques genera un informe, como se haría en un SOC.</p>
+        <ul class="findings">
+          <li>Seis perfiles de ataque (fuerza bruta, reconocimiento, dropper, persistencia, minero y uno que encadena todo) y 12 técnicas ATT&amp;CK que detecta automáticamente.</li>
+          <li>Análisis completo de una sesión: de la fuerza bruta a la persistencia con clave SSH y cron, con sus IOC y los pasos de respuesta.</li>
+          <li>Cerrado por defecto: red sin salida a internet, panel solo en local, contenedores sin privilegios e imagen de Cowrie fijada por digest.</li>
+        </ul>
+        <ul class="tags" aria-label="Tecnologías">
+          <li>Python</li><li>Docker</li><li>Cowrie</li><li>Paramiko</li><li>MITRE ATT&amp;CK</li>
+        </ul>
+        <a href="https://github.com/TeurisDev/honeypot">Ver el código en GitHub</a>
+      </div>
+      <figure>
+        <a href="img/honeypot.png"><img src="img/honeypot.png" width="1165" height="840" loading="lazy"
+             alt="Panel del honeypot: contadores de atacantes, intentos de login, accesos, comandos y técnicas, y la lista de últimos comandos con su técnica ATT&amp;CK."></a>
+        <figcaption>Datos simulados en una red aislada. Pulsa la imagen para verla a tamaño completo.</figcaption>
+      </figure>
+    </article>
+    <article class="project">
+      <div>
         <h3>Privacy Filter</h3>
         <p class="prose">Un filtro que se ejecuta en local y quita los datos personales de un texto antes de que llegue a una IA externa. Combina el modelo abierto <em>openai/privacy-filter</em> con reglas para DNI/NIE, IBAN, tarjetas y otros identificadores españoles, validados con su dígito de control. Lo desarrollé en el Máster en Ciberseguridad.</p>
         <ul class="findings">
