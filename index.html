@@ -104,6 +104,7 @@
 
   /* Proyecto */
   .project { display: grid; gap: 2rem; grid-template-columns: 1fr; }
+  .project + .project { margin-top: 3rem; padding-top: 3rem; border-top: 1px solid var(--line); }
   .project figure { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: .5rem; }
   .project figcaption { font-size: .85rem; color: var(--muted); padding: .5rem .25rem 0; }
   .findings { padding-left: 1.2rem; margin: 0 0 1.25rem; }
@@ -166,8 +167,9 @@
 <main class="wrap">
 
   <section id="proyectos" aria-labelledby="h-proyectos">
-    <h2 id="h-proyectos">Proyecto destacado</h2>
-    <div class="project">
+    <h2 id="h-proyectos">Proyectos</h2>
+    <!-- Un <article class="project"> por proyecto, el más reciente primero -->
+    <article class="project">
       <div>
         <h3>Privacy Filter</h3>
         <p class="prose">Un filtro que se ejecuta en local y quita los datos personales de un texto antes de que llegue a una IA externa. Combina el modelo abierto <em>openai/privacy-filter</em> con reglas para DNI/NIE, IBAN, tarjetas y otros identificadores españoles, validados con su dígito de control. Lo desarrollé en el Máster en Ciberseguridad.</p>
@@ -186,7 +188,7 @@
              alt="Privacy Filter: a la izquierda un correo con nombre, DNI, tarjeta e IBAN; a la derecha el mismo texto con cada dato sustituido por un token como PERSONA_1 o IBAN_1."></a>
         <figcaption>Los datos de la captura son ficticios. Pulsa la imagen para verla a tamaño completo.</figcaption>
       </figure>
-    </div>
+    </article>
   </section>
 
   <section id="experiencia" aria-labelledby="h-experiencia">
